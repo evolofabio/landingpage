@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fabio Evolo — Sviluppatore WordPress &amp; Web Developer | Calabria</title>
+<meta name="description" content="Fabio Evolo, sviluppatore web 26 anni specializzato in WordPress, HTML, CSS, JavaScript e PHP. Realizzo siti web ed e-commerce per agenzie e privati. Scopri i progetti VisitaMedical e CivicOS.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.fabioevolo.it/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fabio Evolo — Sviluppatore WordPress & Web Developer">
+<meta property="og:description" content="Sviluppo siti web ed e-commerce su misura con WordPress, HTML, CSS, JS e PHP. Collaboro con agenzie e privati in tutta Italia.">
+<meta property="og:locale" content="it_IT">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   TOKENS
+   ============================================ */
+:root{
+  --bg:#0B0F14;
+  --surface:#121821;
+  --surface-2:#161D27;
+  --border:#1F2933;
+  --border-soft:#1B2430;
+  --text:#E8EDF2;
+  --text-muted:#8694A3;
+  --text-dim:#5C6878;
+  --green:#3DDC97;
+  --green-dim:#2A9D6F;
+  --blue:#5B8DEF;
+  --blue-dim:#3E68C2;
+  --amber:#E0A75E;
+
+  --font-display:'Space Grotesk', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+
+  --radius:10px;
+  --radius-sm:6px;
+  --maxw:1180px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* subtle grid texture background */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(91,141,239,0.07), transparent 45%),
+    radial-gradient(circle at 85% 0%, rgba(61,220,151,0.06), transparent 40%),
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:auto, auto, 48px 48px, 48px 48px;
+  pointer-events:none;
+  z-index:0;
+}
+
+a{color:inherit; text-decoration:none;}
+img{max-width:100%; display:block;}
+section{position:relative; z-index:1;}
+
+.wrap{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:0 28px;
+}
+
+::selection{background:var(--green); color:var(--bg);}
+
+:focus-visible{
+  outline:2px solid var(--green);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+h1,h2,h3,h4{
+  font-family:var(--font-display);
+  font-weight:600;
+  letter-spacing:-0.01em;
+  color:var(--text);
+}
+
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--green);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:14px;
+}
+.eyebrow::before{
+  content:"";
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 0 0 rgba(61,220,151,0.5);
+  animation:pulse 2.4s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(61,220,151,0.45);}
+  70%{box-shadow:0 0 0 7px rgba(61,220,151,0);}
+  100%{box-shadow:0 0 0 0 rgba(61,220,151,0);}
+}
+
+.btn{
+  font-family:var(--font-mono);
+  font-size:14px;
+  font-weight:500;
+  padding:13px 24px;
+  border-radius:var(--radius-sm);
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  cursor:pointer;
+  border:1px solid transparent;
+  transition:transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color .15s ease;
+}
+.btn-primary{
+  background:var(--green);
+  color:#06140F;
+}
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px -6px rgba(61,220,151,0.45);
+}
+.btn-ghost{
+  background:transparent;
+  border-color:var(--border);
+  color:var(--text);
+}
+.btn-ghost:hover{
+  border-color:var(--text-dim);
+  background:var(--surface);
+}
+
+/* ============================================
+   NAV
+   ============================================ */
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(11,15,20,0.82);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border-soft);
+}
+nav{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:16px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  font-family:var(--font-mono);
+  font-weight:600;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--text);
+}
+.logo .dot{color:var(--green);}
+.nav-links{
+  display:flex;
+  gap:32px;
+  align-items:center;
+  font-size:14.5px;
+  color:var(--text-muted);
+}
+.nav-links a{transition:color .15s;}
+.nav-links a:hover{color:var(--text);}
+.nav-cta{display:none;}
+@media (min-width:760px){.nav-cta{display:inline-flex;}}
+
+.nav-toggle{
+  display:none;
+  background:none;
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  width:38px;height:38px;
+  align-items:center;
+  justify-content:center;
+  color:var(--text);
+}
+@media (max-width:759px){
+  .nav-links{
+    position:fixed;
+    top:65px; left:0; right:0;
+    background:var(--surface);
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    align-items:flex-start;
+    padding:22px 28px;
+    gap:18px;
+    transform:translateY(-110%);
+    transition:transform .25s ease;
+  }
+  .nav-links.open{transform:translateY(0);}
+  .nav-toggle{display:flex;}
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero{
+  padding:84px 0 70px;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr 0.95fr;
+  gap:56px;
+  align-items:center;
+}
+@media (max-width:920px){
+  .hero-grid{grid-template-columns:1fr; gap:44px;}
+}
+
+.hero h1{
+  font-size:clamp(2.3rem, 4.6vw, 3.6rem);
+  line-height:1.08;
+  margin-bottom:20px;
+}
+.hero h1 .accent{color:var(--green);}
+.hero p.lede{
+  font-size:18px;
+  color:var(--text-muted);
+  max-width:520px;
+  margin-bottom:32px;
+}
+.hero-actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:38px;
+}
+.hero-meta{
+  display:flex;
+  gap:28px;
+  flex-wrap:wrap;
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--text-dim);
+}
+.hero-meta strong{color:var(--text-muted); font-weight:500;}
+
+/* terminal card */
+.terminal{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:0 30px 60px -25px rgba(0,0,0,0.6);
+}
+.terminal-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:12px 16px;
+  background:var(--surface-2);
+  border-bottom:1px solid var(--border);
+}
+.terminal-bar .tdot{width:10px;height:10px;border-radius:50%;}
+.tdot.r{background:#E5645C;}
+.tdot.y{background:#E0B65E;}
+.tdot.g{background:#3DDC97;}
+.terminal-bar .tname{
+  margin-left:10px;
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--text-dim);
+}
+.terminal-body{
+  padding:22px 22px 26px;
+  font-family:var(--font-mono);
+  font-size:13.5px;
+  line-height:1.85;
+  min-height:230px;
+}
+.terminal-body .line{
+  opacity:0;
+  animation:fadein .4s forwards;
+  white-space:pre-wrap;
+}
+.terminal-body .prompt{color:var(--green);}
+.terminal-body .path{color:var(--blue);}
+.terminal-body .ok{color:var(--green);}
+.terminal-body .muted{color:var(--text-dim);}
+.terminal-body .cursor{
+  display:inline-block;
+  width:8px;height:14px;
+  background:var(--green);
+  vertical-align:middle;
+  animation:blink 1s steps(1) infinite;
+}
+@keyframes fadein{to{opacity:1;}}
+@keyframes blink{50%{opacity:0;}}
+
+/* ============================================
+   SECTION HEADERS (shared)
+   ============================================ */
+.section{padding:96px 0;}
+.section-border-top{border-top:1px solid var(--border-soft);}
+.section-head{
+  max-width:640px;
+  margin-bottom:54px;
+}
+.section-head h2{
+  font-size:clamp(1.7rem, 3vw, 2.3rem);
+  margin-bottom:14px;
+}
+.section-head p{
+  color:var(--text-muted);
+  font-size:16.5px;
+}
+
+/* ============================================
+   ABOUT
+   ============================================ */
+.about-grid{
+  display:grid;
+  grid-template-columns:1.2fr 0.8fr;
+  gap:60px;
+  align-items:start;
+}
+@media (max-width:880px){
+  .about-grid{grid-template-columns:1fr; gap:40px;}
+}
+.about-text p{
+  color:var(--text-muted);
+  margin-bottom:18px;
+  font-size:16px;
+}
+.about-text strong{color:var(--text); font-weight:600;}
+.about-text .lead-line{
+  font-size:19px;
+  color:var(--text);
+  font-weight:500;
+  margin-bottom:20px;
+}
+
+.specs{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.specs-head{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--text-dim);
+  padding:14px 20px;
+  border-bottom:1px solid var(--border);
+  letter-spacing:0.04em;
+}
+.specs-row{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  padding:14px 20px;
+  border-bottom:1px solid var(--border-soft);
+  font-size:14px;
+}
+.specs-row:last-child{border-bottom:none;}
+.specs-row .k{color:var(--text-dim); font-family:var(--font-mono); font-size:12.5px;}
+.specs-row .v{color:var(--text); text-align:right; font-weight:500;}
+.specs-row .v.green{color:var(--green);}
+
+/* ============================================
+   SKILLS
+   ============================================ */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:14px;
+}
+@media (max-width:880px){.skills-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:520px){.skills-grid{grid-template-columns:1fr;}}
+
+.skill-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:22px 20px;
+  transition:border-color .2s, transform .2s;
+}
+.skill-card:hover{
+  border-color:var(--border-soft);
+  transform:translateY(-3px);
+}
+.skill-card .tag{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  color:var(--text-dim);
+  margin-bottom:10px;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+.skill-card h3{
+  font-size:17px;
+  margin-bottom:12px;
+}
+.bar-track{
+  height:5px;
+  background:var(--border-soft);
+  border-radius:4px;
+  overflow:hidden;
+  margin-bottom:8px;
+}
+.bar-fill{
+  height:100%;
+  border-radius:4px;
+  background:linear-gradient(90deg, var(--blue), var(--green));
+  width:0%;
+  transition:width 1.1s cubic-bezier(.22,.9,.3,1);
+}
+.skill-card .lvl{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--text-dim);
+}
+
+/* ============================================
+   PROJECTS
+   ============================================ */
+.projects{
+  display:flex;
+  flex-direction:column;
+  gap:40px;
+}
+.project-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.project-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:14px 22px;
+  background:var(--surface-2);
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.project-top-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--text-dim);
+}
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  color:var(--green);
+  border:1px solid var(--green-dim);
+  background:rgba(61,220,151,0.08);
+  padding:4px 10px;
+  border-radius:20px;
+}
+.status-pill::before{
+  content:"";
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--green);
+}
+.project-visit{
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--blue);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.project-visit:hover{text-decoration:underline;}
+
+.project-body{
+  display:grid;
+  grid-template-columns:1.15fr 0.85fr;
+  gap:0;
+}
+@media (max-width:860px){
+  .project-body{grid-template-columns:1fr;}
+}
+.project-info{
+  padding:32px 32px 32px;
+}
+.project-info .domain{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  color:var(--text-dim);
+  margin-bottom:8px;
+}
+.project-info h3{
+  font-size:26px;
+  margin-bottom:6px;
+}
+.project-info .role{
+  color:var(--text-muted);
+  font-size:14px;
+  margin-bottom:18px;
+}
+.project-info p.desc{
+  color:var(--text-muted);
+  margin-bottom:22px;
+  font-size:15.5px;
+}
+.stack-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:24px;
+}
+.stack-chip{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--text-muted);
+  border:1px solid var(--border);
+  padding:5px 11px;
+  border-radius:20px;
+}
+.metric-row{
+  display:flex;
+  gap:28px;
+  flex-wrap:wrap;
+}
+.metric{
+  font-family:var(--font-mono);
+}
+.metric .num{
+  font-size:21px;
+  color:var(--green);
+  font-weight:600;
+  display:block;
+}
+.metric .lbl{
+  font-size:11.5px;
+  color:var(--text-dim);
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+
+.project-visual{
+  background:
+    linear-gradient(160deg, rgba(91,141,239,0.10), transparent 60%),
+    var(--surface-2);
+  border-left:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:32px;
+  gap:14px;
+}
+@media (max-width:860px){
+  .project-visual{border-left:none; border-top:1px solid var(--border);}
+}
+.mini-window{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  overflow:hidden;
+}
+.mini-window .mw-bar{
+  display:flex;
+  gap:6px;
+  padding:8px 10px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+.mini-window .mw-bar span{width:7px;height:7px;border-radius:50%;}
+.mini-window .mw-body{padding:14px; color:var(--text-dim);}
+.mini-window .mw-body .hl{color:var(--green);}
+.mini-window .mw-body .hl2{color:var(--blue);}
+
+/* ============================================
+   PROCESS
+   ============================================ */
+.process-list{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+@media (max-width:880px){.process-list{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:520px){.process-list{grid-template-columns:1fr;}}
+.process-step{
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:24px 20px;
+  background:var(--surface);
+}
+.process-step .pnum{
+  font-family:var(--font-mono);
+  color:var(--blue);
+  font-size:13px;
+  margin-bottom:14px;
+  display:block;
+}
+.process-step h4{font-size:16px; margin-bottom:8px;}
+.process-step p{font-size:14px; color:var(--text-muted);}
+
+/* ============================================
+   TRUST / GDPR strip
+   ============================================ */
+.trust-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border-soft);
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+@media (max-width:760px){.trust-strip{grid-template-columns:1fr;}}
+.trust-item{
+  background:var(--surface);
+  padding:26px 24px;
+}
+.trust-item h4{
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:8px;
+}
+.trust-item h4 .ic{color:var(--green); font-family:var(--font-mono);}
+.trust-item p{font-size:13.5px; color:var(--text-muted);}
+
+/* ============================================
+   CONTACT
+   ============================================ */
+.contact-box{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:48px;
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:40px;
+  align-items:center;
+}
+@media (max-width:860px){
+  .contact-box{grid-template-columns:1fr; padding:32px 24px;}
+}
+.contact-box h2{font-size:clamp(1.6rem,3vw,2.1rem); margin-bottom:14px;}
+.contact-box p{color:var(--text-muted); margin-bottom:26px; font-size:15.5px;}
+.contact-list{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  font-family:var(--font-mono);
+  font-size:14.5px;
+}
+.contact-list a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--text);
+  transition:color .15s;
+}
+.contact-list a:hover{color:var(--green);}
+.contact-list .ic{color:var(--green); width:18px;}
+
+.contact-panel{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:24px;
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--text-dim);
+}
+.contact-panel .row{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border-soft);}
+.contact-panel .row:last-child{border-bottom:none;}
+.contact-panel .row .v{color:var(--green);}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer{
+  border-top:1px solid var(--border-soft);
+  padding:36px 0;
+}
+.footer-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  font-size:13px;
+  color:var(--text-dim);
+}
+.footer-row .flogo{
+  font-family:var(--font-mono);
+  color:var(--text-muted);
+}
+.footer-links{display:flex; gap:22px; flex-wrap:wrap;}
+.footer-links a{color:var(--text-dim);}
+.footer-links a:hover{color:var(--text-muted);}
+
+/* reveal on scroll */
+.reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .6s ease, transform .6s ease;
+}
+.reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo">FABIO<span class="dot">.</span>EVOLO<span class="dot">_</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#chi-sono">Chi sono</a>
+      <a href="#competenze">Competenze</a>
+      <a href="#progetti">Progetti</a>
+      <a href="#metodo">Metodo</a>
+      <a href="#contatti" class="btn btn-primary nav-cta">Contattami</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Apri menu" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Disponibile per nuovi progetti</div>
+        <h1>Siti web e e-commerce che <span class="accent">funzionano davvero</span>, costruiti su WordPress.</h1>
+        <p class="lede">Sono Fabio Evolo, sviluppatore web di 26 anni. Collaboro con agenzie e privati per progettare e realizzare siti, piattaforme ed e-commerce su misura — dal design al codice.</p>
+        <div class="hero-actions">
+          <a href="#progetti" class="btn btn-primary">Guarda i progetti →</a>
+          <a href="#contatti" class="btn btn-ghost">Richiedi un preventivo</a>
+        </div>
+        <div class="hero-meta">
+          <span><strong>26 anni</strong> · Calabria, IT</span>
+          <span><strong>Stack</strong> WordPress · HTML · CSS · JS · PHP</span>
+          <span><strong>Focus</strong> Siti web · E-commerce</span>
+        </div>
+      </div>
+
+      <div class="terminal" aria-hidden="true">
+        <div class="terminal-bar">
+          <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+          <span class="tname">fabio@dev — stack.sh</span>
+        </div>
+        <div class="terminal-body" id="bootTerminal"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHI SONO -->
+  <section class="section section-border-top" id="chi-sono">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <div class="eyebrow">Chi sono</div>
+          <p class="lead-line">Mi chiamo Fabio Evolo, ho 26 anni e progetto siti web da quando ho capito che il codice è il modo più diretto per trasformare un'idea in qualcosa che le persone possono usare.</p>
+          <p>Lavoro principalmente su <strong>WordPress</strong>, costruendo temi e funzionalità su misura con <strong>HTML, CSS, JavaScript e PHP</strong>, quando i plugin non bastano e serve scrivere codice pulito per ottenere esattamente il risultato richiesto.</p>
+          <p>Collaboro sia con <strong>agenzie</strong> che con <strong>privati e piccole imprese</strong>, occupandomi dell'intero processo: dalla struttura dell'informazione e dal design, fino allo sviluppo, all'integrazione di sistemi di prenotazione o pagamento, e all'ottimizzazione per i motori di ricerca.</p>
+          <p>Due progetti raccontano bene il mio modo di lavorare: <strong>VisitaMedical</strong>, una piattaforma di prenotazione visite specialistiche per il territorio calabrese, e <strong>CivicOS</strong>, un sistema per migliorare la raccolta differenziata nei comuni italiani. Li trovi qui sotto, con dettagli reali su stack e funzionalità.</p>
+        </div>
+
+        <div class="specs reveal">
+          <div class="specs-head">// profilo_developer.json</div>
+          <div class="specs-row"><span class="k">nome</span><span class="v">Fabio Evolo</span></div>
+          <div class="specs-row"><span class="k">eta</span><span class="v">26</span></div>
+          <div class="specs-row"><span class="k">ruolo</span><span class="v">Web Developer</span></div>
+          <div class="specs-row"><span class="k">cms_principale</span><span class="v">WordPress</span></div>
+          <div class="specs-row"><span class="k">linguaggi</span><span class="v">HTML · CSS · JS · PHP</span></div>
+          <div class="specs-row"><span class="k">clienti</span><span class="v">Agenzie · Privati</span></div>
+          <div class="specs-row"><span class="k">ambiti</span><span class="v">Siti web · E-commerce</span></div>
+          <div class="specs-row"><span class="k">territorio</span><span class="v">Calabria · Italia</span></div>
+          <div class="specs-row"><span class="k">stato</span><span class="v green">● Disponibile</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETENZE -->
+  <section class="section section-border-top" id="competenze">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Competenze</div>
+        <h2>Lo stack che uso ogni giorno.</h2>
+        <p>Non solo temi e plugin: scrivo codice quando serve precisione, performance e una soluzione davvero su misura.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="tag">CMS</div>
+          <h3>WordPress</h3>
+          <div class="bar-track"><div class="bar-fill" data-level="95"></div></div>
+          <div class="lvl">Temi custom · Plugin · ACF</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="tag">Markup &amp; Stile</div>
+          <h3>HTML &amp; CSS</h3>
+          <div class="bar-track"><div class="bar-fill" data-level="96"></div></div>
+          <div class="lvl">Responsive · Accessibilità</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="tag">Linguaggio</div>
+          <h3>JavaScript</h3>
+          <div class="bar-track"><div class="bar-fill" data-level="88"></div></div>
+          <div class="lvl">DOM · Fetch API · UX dinamiche</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="tag">Backend</div>
+          <h3>PHP</h3>
+          <div class="bar-track"><div class="bar-fill" data-level="90"></div></div>
+          <div class="lvl">Logiche custom · Integrazioni</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="tag">E-commerce</div>
+          <h3>WooCommerce</h3>
+          <div class="bar-track"><div class="bar-fill" data-level="85"></div></div>
+          <div class="lvl">Catalogo · Pagamenti · Spedizioni</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="tag">Performance</div>
+          <h3>SEO &amp; Velocità</h3>
+          <div class="bar-track"><div class="bar-fill" data-level="87"></div></div>
+          <div class="lvl">Core Web Vitals · Caching</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="tag">Compliance</div>
+          <h3>Privacy &amp; GDPR</h3>
+          <div class="bar-track"><div class="bar-fill" data-level="90"></div></div>
+          <div class="lvl">Cookie policy · Consensi</div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="tag">Design</div>
+          <h3>UI / UX</h3>
+          <div class="bar-track"><div class="bar-fill" data-level="86"></div></div>
+          <div class="lvl">Wireframe · Design system</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGETTI -->
+  <section class="section section-border-top" id="progetti">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Progetti</div>
+        <h2>Due piattaforme, due problemi reali risolti.</h2>
+        <p>Non screenshot a caso: progetti realizzati, online, usati ogni giorno da persone vere.</p>
+      </div>
+
+      <div class="projects">
+
+        <!-- PROJECT 1: VisitaMedical -->
+        <article class="project-card reveal">
+          <div class="project-top">
+            <div class="project-top-left">
+              <span class="status-pill">LIVE</span>
+              <span>visitamedical.it</span>
+            </div>
+            <a href="https://www.visitamedical.it" target="_blank" rel="noopener" class="project-visit">Visita il sito ↗</a>
+          </div>
+          <div class="project-body">
+            <div class="project-info">
+              <div class="domain">SANITÀ · BOOKING · WORDPRESS</div>
+              <h3>VisitaMedical</h3>
+              <div class="role">Sviluppo per start-up sanitaria — Calabria</div>
+              <p class="desc">Piattaforma di prenotazione online per visite mediche specialistiche, realizzata per una start-up calabrese. Centralizza decine di strutture convenzionate, oltre trenta specialità mediche e un servizio di assistenza H24, in un'unica esperienza semplice da usare per il paziente.</p>
+              <div class="stack-list">
+                <span class="stack-chip">WordPress</span>
+                <span class="stack-chip">PHP</span>
+                <span class="stack-chip">Booking System</span>
+                <span class="stack-chip">CSS custom</span>
+                <span class="stack-chip">SEO locale</span>
+              </div>
+              <div class="metric-row">
+                <div class="metric"><span class="num">30+</span><span class="lbl">Strutture convenzionate</span></div>
+                <div class="metric"><span class="num">30+</span><span class="lbl">Specialità mediche</span></div>
+                <div class="metric"><span class="num">H24</span><span class="lbl">Supporto attivo</span></div>
+              </div>
+            </div>
+            <div class="project-visual">
+              <div class="mini-window">
+                <div class="mw-bar"><span style="background:#E5645C"></span><span style="background:#E0B65E"></span><span style="background:#3DDC97"></span></div>
+                <div class="mw-body">
+                  <div><span class="hl">$</span> cerca --specialista cardiologia</div>
+                  <div class="muted">→ 8 strutture trovate in Calabria</div>
+                  <div><span class="hl2">→</span> prenotazione confermata ✓</div>
+                </div>
+              </div>
+              <div class="mini-window">
+                <div class="mw-bar"><span style="background:#E5645C"></span><span style="background:#E0B65E"></span><span style="background:#3DDC97"></span></div>
+                <div class="mw-body muted">
+                  Canali attivi: Telefono · WhatsApp · Web<br>
+                  Area: Vibo Valentia · Catanzaro · Cosenza · Reggio Calabria
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 2: CivicOS -->
+        <article class="project-card reveal">
+          <div class="project-top">
+            <div class="project-top-left">
+              <span class="status-pill">LIVE</span>
+              <span>civicos.it</span>
+            </div>
+            <a href="https://www.civicos.it" target="_blank" rel="noopener" class="project-visit">Visita il sito ↗</a>
+          </div>
+          <div class="project-body">
+            <div class="project-info">
+              <div class="domain">PUBBLICA AMMINISTRAZIONE · CIVIC TECH</div>
+              <h3>CivicOS</h3>
+              <div class="role">Progetto ideato e sviluppato in autonomia</div>
+              <p class="desc">Piattaforma digitale pensata per i comuni italiani, per migliorare la gestione della raccolta differenziata. Collega un'app per i cittadini, un portale operativo per gli operatori comunali e una dashboard amministrativa con analytics e KPI, in un flusso unico e tracciato.</p>
+              <div class="stack-list">
+                <span class="stack-chip">Flutter</span>
+                <span class="stack-chip">Firebase</span>
+                <span class="stack-chip">Cloud Firestore</span>
+                <span class="stack-chip">Push Notifications</span>
+                <span class="stack-chip">PWA</span>
+              </div>
+              <div class="metric-row">
+                <div class="metric"><span class="num">3</span><span class="lbl">Prodotti integrati</span></div>
+                <div class="metric"><span class="num">9</span><span class="lbl">Moduli operativi</span></div>
+                <div class="metric"><span class="num">RT</span><span class="lbl">Sincronizzazione real-time</span></div>
+              </div>
+            </div>
+            <div class="project-visual">
+              <div class="mini-window">
+                <div class="mw-bar"><span style="background:#E5645C"></span><span style="background:#E0B65E"></span><span style="background:#3DDC97"></span></div>
+                <div class="mw-body">
+                  <div><span class="hl">$</span> segnalazione --nuova</div>
+                  <div class="muted">→ foto + GPS acquisiti</div>
+                  <div><span class="hl2">→</span> squadra assegnata ✓</div>
+                </div>
+              </div>
+              <div class="mini-window">
+                <div class="mw-bar"><span style="background:#E5645C"></span><span style="background:#E0B65E"></span><span style="background:#3DDC97"></span></div>
+                <div class="mw-body muted">
+                  Dashboard comune: 24 segnalazioni<br>
+                  18 chiuse oggi · tempo medio 2h
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- METODO -->
+  <section class="section section-border-top" id="metodo">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Come lavoro</div>
+        <h2>Dal primo confronto al sito online.</h2>
+        <p>Un processo chiaro, pensato per agenzie che hanno bisogno di uno sviluppatore affidabile e per privati che vogliono capire ogni passaggio.</p>
+      </div>
+      <div class="process-list">
+        <div class="process-step reveal">
+          <span class="pnum">01</span>
+          <h4>Analisi</h4>
+          <p>Ascolto obiettivi, pubblico e vincoli tecnici, per capire cosa serve davvero al progetto.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="pnum">02</span>
+          <h4>Design &amp; struttura</h4>
+          <p>Definisco architettura delle pagine, contenuti e wireframe prima di scrivere codice.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="pnum">03</span>
+          <h4>Sviluppo</h4>
+          <p>Costruisco il sito su WordPress con codice custom dove serve precisione e performance.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="pnum">04</span>
+          <h4>Test &amp; lancio</h4>
+          <p>Verifico velocità, compatibilità, SEO e conformità privacy prima della pubblicazione.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST / GDPR -->
+  <section class="section section-border-top">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Sicurezza &amp; conformità</div>
+        <h2>Siti costruiti per durare, non solo per piacere.</h2>
+      </div>
+      <div class="trust-strip reveal">
+        <div class="trust-item">
+          <h4><span class="ic">▣</span>Conformità GDPR</h4>
+          <p>Cookie policy, banner di consenso e gestione dei dati personali impostati correttamente fin dal primo giorno.</p>
+        </div>
+        <div class="trust-item">
+          <h4><span class="ic">▣</span>SEO tecnica</h4>
+          <p>Struttura semantica, velocità di caricamento e best practice richieste da Google integrate nello sviluppo.</p>
+        </div>
+        <div class="trust-item">
+          <h4><span class="ic">▣</span>Sicurezza</h4>
+          <p>Hardening di WordPress, backup, HTTPS e protezione da accessi non autorizzati su ogni progetto consegnato.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section class="section section-border-top" id="contatti">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <div>
+          <div class="eyebrow">Lavoriamo insieme</div>
+          <h2>Hai un progetto in mente?</h2>
+          <p>Che tu sia un'agenzia in cerca di uno sviluppatore WordPress affidabile, o un'azienda che vuole il proprio sito o e-commerce da zero: scrivimi e parliamone.</p>
+          <div class="contact-list">
+            <a href="mailto:evolofabio@outlook.it"><span class="ic">✉</span> evolofabio@outlook.it</a>
+            <a href="www.linkedin.com/in/fabio-evolo-66063623b" target="_blank" rel="noopener"><span class="ic">in</span> www.linkedin.com/in/fabio-evolo-66063623b</a>
+          </div>
+        </div>
+        <div class="contact-panel">
+          <div class="row"><span>tempo_di_risposta</span><span class="v">~24h</span></div>
+          <div class="row"><span>preventivo</span><span class="v">gratuito</span></div>
+          <div class="row"><span>area_operativa</span><span class="v">Italia · Remoto</span></div>
+          <div class="row"><span>stato</span><span class="v">● disponibile</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span class="flogo">fabio_evolo.dev</span>
+    <div class="footer-links">
+      <a href="#chi-sono">Chi sono</a>
+      <a href="#progetti">Progetti</a>
+      <a href="#contatti">Contatti</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+    <span>© 2026 Fabio Evolo</span>
+  </div>
+</footer>
+
+<script>
+// Mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', isOpen);
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  navToggle.setAttribute('aria-expanded', false);
+}));
+
+// Boot terminal animation
+const bootLines = [
+  { html: '<span class="prompt">$</span> whoami', delay: 0 },
+  { html: '<span class="muted">fabio_evolo — web developer</span>', delay: 350 },
+  { html: '<span class="prompt">$</span> stack --load', delay: 750 },
+  { html: '<span class="ok">✓</span> WordPress  <span class="muted">core + temi custom</span>', delay: 1150 },
+  { html: '<span class="ok">✓</span> HTML / CSS <span class="muted">markup &amp; design system</span>', delay: 1500 },
+  { html: '<span class="ok">✓</span> JavaScript <span class="muted">interazioni dinamiche</span>', delay: 1850 },
+  { html: '<span class="ok">✓</span> PHP        <span class="muted">logiche backend custom</span>', delay: 2200 },
+  { html: '<span class="prompt">$</span> deploy <span class="path">--progetti</span>', delay: 2650 },
+  { html: '<span class="ok">✓</span> visitamedical.it <span class="muted">→ online</span>', delay: 3050 },
+  { html: '<span class="ok">✓</span> civicos.it <span class="muted">→ online</span>', delay: 3350 },
+  { html: '<span class="prompt">$</span> <span class="cursor"></span>', delay: 3700 }
+];
+
+const termEl = document.getElementById('bootTerminal');
+bootLines.forEach(l => {
+  const div = document.createElement('div');
+  div.className = 'line';
+  div.innerHTML = l.html;
+  div.style.animationDelay = l.delay + 'ms';
+  termEl.appendChild(div);
+});
+
+// Skill bars animate on view
+const bars = document.querySelectorAll('.bar-fill');
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const fill = entry.target;
+      fill.style.width = fill.dataset.level + '%';
+      skillObserver.unobserve(fill);
+    }
+  });
+}, { threshold: 0.4 });
+bars.forEach(b => skillObserver.observe(b));
+
+// Generic reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
