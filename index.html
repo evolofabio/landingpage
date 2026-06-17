@@ -8,7 +8,6 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.fabioevolo.it/">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fabio Evolo — Sviluppatore WordPress & Web Developer">
 <meta property="og:description" content="Sviluppo siti web ed e-commerce su misura con WordPress, HTML, CSS, JS e PHP. Collaboro con agenzie e privati in tutta Italia.">
@@ -81,13 +80,13 @@ body::before{
 }
 
 a{color:inherit; text-decoration:none;}
-img{max-width:100%; display:block;}
+img{max-width:100%; height:auto; display:block;}
 section{position:relative; z-index:1;}
 
 .wrap{
   max-width:var(--maxw);
   margin:0 auto;
-  padding:0 28px;
+  padding:0 24px;
 }
 
 ::selection{background:var(--green); color:var(--bg);}
@@ -138,6 +137,7 @@ h1,h2,h3,h4{
   border-radius:var(--radius-sm);
   display:inline-flex;
   align-items:center;
+  justify-content:center;
   gap:9px;
   cursor:pointer;
   border:1px solid transparent;
@@ -170,12 +170,13 @@ header{
   z-index:50;
   background:rgba(11,15,20,0.82);
   backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid var(--border-soft);
 }
 nav{
   max-width:var(--maxw);
   margin:0 auto;
-  padding:16px 28px;
+  padding:16px 24px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -186,8 +187,9 @@ nav{
   font-size:15px;
   display:flex;
   align-items:center;
-  gap:9px;
+  gap:5px;
   color:var(--text);
+  white-space:nowrap;
 }
 .logo .dot{color:var(--green);}
 .nav-links{
@@ -211,19 +213,22 @@ nav{
   align-items:center;
   justify-content:center;
   color:var(--text);
+  cursor:pointer;
 }
 @media (max-width:759px){
   .nav-links{
     position:fixed;
-    top:65px; left:0; right:0;
+    top:69px; left:0; right:0;
     background:var(--surface);
     border-bottom:1px solid var(--border);
     flex-direction:column;
-    align-items:flex-start;
-    padding:22px 28px;
-    gap:18px;
-    transform:translateY(-110%);
-    transition:transform .25s ease;
+    align-items:stretch;
+    padding:24px;
+    gap:20px;
+    transform:translateY(-120%);
+    transition:transform .25s cubic-bezier(0.4, 0, 0.2, 1);
+    max-height:calc(100vh - 69px);
+    overflow-y:auto;
   }
   .nav-links.open{transform:translateY(0);}
   .nav-toggle{display:flex;}
@@ -233,26 +238,29 @@ nav{
    HERO
    ============================================ */
 .hero{
-  padding:84px 0 70px;
+  padding:60px 0;
+}
+@media (min-width:760px){
+  .hero{padding:84px 0 70px;}
 }
 .hero-grid{
   display:grid;
-  grid-template-columns:1.05fr 0.95fr;
-  gap:56px;
+  grid-template-columns:1fr;
+  gap:44px;
   align-items:center;
 }
-@media (max-width:920px){
-  .hero-grid{grid-template-columns:1fr; gap:44px;}
+@media (min-width:920px){
+  .hero-grid{grid-template-columns:1.05fr 0.95fr; gap:56px;}
 }
 
 .hero h1{
-  font-size:clamp(2.3rem, 4.6vw, 3.6rem);
-  line-height:1.08;
+  font-size:clamp(2rem, 5vw, 3.6rem);
+  line-height:1.1;
   margin-bottom:20px;
 }
 .hero h1 .accent{color:var(--green);}
 .hero p.lede{
-  font-size:18px;
+  font-size:clamp(16px, 2vw, 18px);
   color:var(--text-muted);
   max-width:520px;
   margin-bottom:32px;
@@ -263,14 +271,21 @@ nav{
   flex-wrap:wrap;
   margin-bottom:38px;
 }
+.hero-actions .btn {
+  flex:1 1 200px;
+}
+@media (min-width:480px){
+  .hero-actions .btn {flex:initial;}
+}
 .hero-meta{
   display:flex;
-  gap:28px;
+  gap:20px 28px;
   flex-wrap:wrap;
   font-family:var(--font-mono);
   font-size:13px;
   color:var(--text-dim);
 }
+.hero-meta > span{word-break:break-word;}
 .hero-meta strong{color:var(--text-muted); font-weight:500;}
 
 /* terminal card */
@@ -280,6 +295,7 @@ nav{
   border-radius:var(--radius);
   overflow:hidden;
   box-shadow:0 30px 60px -25px rgba(0,0,0,0.6);
+  width:100%;
 }
 .terminal-bar{
   display:flex;
@@ -289,7 +305,7 @@ nav{
   background:var(--surface-2);
   border-bottom:1px solid var(--border);
 }
-.terminal-bar .tdot{width:10px;height:10px;border-radius:50%;}
+.terminal-bar .tdot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
 .tdot.r{background:#E5645C;}
 .tdot.y{background:#E0B65E;}
 .tdot.g{background:#3DDC97;}
@@ -298,18 +314,23 @@ nav{
   font-family:var(--font-mono);
   font-size:12px;
   color:var(--text-dim);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 .terminal-body{
-  padding:22px 22px 26px;
+  padding:20px;
   font-family:var(--font-mono);
-  font-size:13.5px;
+  font-size:clamp(12px, 1.5vw, 13.5px);
   line-height:1.85;
   min-height:230px;
+  overflow-x:auto;
 }
 .terminal-body .line{
   opacity:0;
   animation:fadein .4s forwards;
   white-space:pre-wrap;
+  word-break:break-word;
 }
 .terminal-body .prompt{color:var(--green);}
 .terminal-body .path{color:var(--blue);}
@@ -328,19 +349,21 @@ nav{
 /* ============================================
    SECTION HEADERS (shared)
    ============================================ */
-.section{padding:96px 0;}
+.section{padding:60px 0;}
+@media (min-width:760px){.section{padding:96px 0;}}
 .section-border-top{border-top:1px solid var(--border-soft);}
 .section-head{
   max-width:640px;
-  margin-bottom:54px;
+  margin-bottom:40px;
 }
+@media (min-width:760px){.section-head{margin-bottom:54px;}}
 .section-head h2{
-  font-size:clamp(1.7rem, 3vw, 2.3rem);
+  font-size:clamp(1.6rem, 4vw, 2.3rem);
   margin-bottom:14px;
 }
 .section-head p{
   color:var(--text-muted);
-  font-size:16.5px;
+  font-size:clamp(15px, 2vw, 16.5px);
 }
 
 /* ============================================
@@ -348,12 +371,12 @@ nav{
    ============================================ */
 .about-grid{
   display:grid;
-  grid-template-columns:1.2fr 0.8fr;
-  gap:60px;
+  grid-template-columns:1fr;
+  gap:40px;
   align-items:start;
 }
-@media (max-width:880px){
-  .about-grid{grid-template-columns:1fr; gap:40px;}
+@media (min-width:880px){
+  .about-grid{grid-template-columns:1.2fr 0.8fr; gap:60px;}
 }
 .about-text p{
   color:var(--text-muted);
@@ -362,7 +385,7 @@ nav{
 }
 .about-text strong{color:var(--text); font-weight:600;}
 .about-text .lead-line{
-  font-size:19px;
+  font-size:clamp(17px, 2vw, 19px);
   color:var(--text);
   font-weight:500;
   margin-bottom:20px;
@@ -373,6 +396,7 @@ nav{
   border:1px solid var(--border);
   border-radius:var(--radius);
   overflow:hidden;
+  width:100%;
 }
 .specs-head{
   font-family:var(--font-mono);
@@ -391,8 +415,8 @@ nav{
   font-size:14px;
 }
 .specs-row:last-child{border-bottom:none;}
-.specs-row .k{color:var(--text-dim); font-family:var(--font-mono); font-size:12.5px;}
-.specs-row .v{color:var(--text); text-align:right; font-weight:500;}
+.specs-row .k{color:var(--text-dim); font-family:var(--font-mono); font-size:12.5px; flex-shrink:0;}
+.specs-row .v{color:var(--text); text-align:right; font-weight:500; word-break:break-word;}
 .specs-row .v.green{color:var(--green);}
 
 /* ============================================
@@ -400,11 +424,11 @@ nav{
    ============================================ */
 .skills-grid{
   display:grid;
-  grid-template-columns:repeat(4, 1fr);
+  grid-template-columns:1fr;
   gap:14px;
 }
-@media (max-width:880px){.skills-grid{grid-template-columns:repeat(2,1fr);}}
-@media (max-width:520px){.skills-grid{grid-template-columns:1fr;}}
+@media (min-width:480px){.skills-grid{grid-template-columns:repeat(2,1fr);}}
+@media (min-width:880px){.skills-grid{grid-template-columns:repeat(4,1fr);}}
 
 .skill-card{
   background:var(--surface);
@@ -462,6 +486,7 @@ nav{
   border:1px solid var(--border);
   border-radius:var(--radius);
   overflow:hidden;
+  width:100%;
 }
 .project-top{
   display:flex;
@@ -511,14 +536,17 @@ nav{
 
 .project-body{
   display:grid;
-  grid-template-columns:1.15fr 0.85fr;
+  grid-template-columns:1fr;
   gap:0;
 }
-@media (max-width:860px){
-  .project-body{grid-template-columns:1fr;}
+@media (min-width:860px){
+  .project-body{grid-template-columns:1.15fr 0.85fr;}
 }
 .project-info{
-  padding:32px 32px 32px;
+  padding:24px;
+}
+@media (min-width:520px){
+  .project-info{padding:32px;}
 }
 .project-info .domain{
   font-family:var(--font-mono);
@@ -527,7 +555,7 @@ nav{
   margin-bottom:8px;
 }
 .project-info h3{
-  font-size:26px;
+  font-size:clamp(22px, 3vw, 26px);
   margin-bottom:6px;
 }
 .project-info .role{
@@ -556,7 +584,7 @@ nav{
 }
 .metric-row{
   display:flex;
-  gap:28px;
+  gap:20px 28px;
   flex-wrap:wrap;
 }
 .metric{
@@ -579,15 +607,15 @@ nav{
   background:
     linear-gradient(160deg, rgba(91,141,239,0.10), transparent 60%),
     var(--surface-2);
-  border-left:1px solid var(--border);
+  border-top:1px solid var(--border);
   display:flex;
   flex-direction:column;
   justify-content:center;
-  padding:32px;
+  padding:24px;
   gap:14px;
 }
-@media (max-width:860px){
-  .project-visual{border-left:none; border-top:1px solid var(--border);}
+@media (min-width:860px){
+  .project-visual{border-top:none; border-left:1px solid var(--border); padding:32px;}
 }
 .mini-window{
   background:var(--bg);
@@ -596,6 +624,7 @@ nav{
   font-family:var(--font-mono);
   font-size:11.5px;
   overflow:hidden;
+  width:100%;
 }
 .mini-window .mw-bar{
   display:flex;
@@ -605,7 +634,7 @@ nav{
   border-bottom:1px solid var(--border);
 }
 .mini-window .mw-bar span{width:7px;height:7px;border-radius:50%;}
-.mini-window .mw-body{padding:14px; color:var(--text-dim);}
+.mini-window .mw-body{padding:14px; color:var(--text-dim); word-break:break-word;}
 .mini-window .mw-body .hl{color:var(--green);}
 .mini-window .mw-body .hl2{color:var(--blue);}
 
@@ -614,11 +643,11 @@ nav{
    ============================================ */
 .process-list{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:1fr;
   gap:18px;
 }
-@media (max-width:880px){.process-list{grid-template-columns:repeat(2,1fr);}}
-@media (max-width:520px){.process-list{grid-template-columns:1fr;}}
+@media (min-width:480px){.process-list{grid-template-columns:repeat(2,1fr);}}
+@media (min-width:880px){.process-list{grid-template-columns:repeat(4,1fr);}}
 .process-step{
   border:1px solid var(--border);
   border-radius:var(--radius);
@@ -640,14 +669,15 @@ nav{
    ============================================ */
 .trust-strip{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:1fr;
   gap:1px;
   background:var(--border-soft);
   border:1px solid var(--border-soft);
   border-radius:var(--radius);
   overflow:hidden;
+  margin-top:40px;
 }
-@media (max-width:760px){.trust-strip{grid-template-columns:1fr;}}
+@media (min-width:760px){.trust-strip{grid-template-columns:repeat(3,1fr); margin-top:54px;}}
 .trust-item{
   background:var(--surface);
   padding:26px 24px;
@@ -669,14 +699,14 @@ nav{
   background:var(--surface);
   border:1px solid var(--border);
   border-radius:var(--radius);
-  padding:48px;
+  padding:32px 24px;
   display:grid;
-  grid-template-columns:1.1fr 0.9fr;
+  grid-template-columns:1fr;
   gap:40px;
   align-items:center;
 }
-@media (max-width:860px){
-  .contact-box{grid-template-columns:1fr; padding:32px 24px;}
+@media (min-width:860px){
+  .contact-box{grid-template-columns:1.1fr 0.9fr; padding:48px;}
 }
 .contact-box h2{font-size:clamp(1.6rem,3vw,2.1rem); margin-bottom:14px;}
 .contact-box p{color:var(--text-muted); margin-bottom:26px; font-size:15.5px;}
@@ -693,9 +723,10 @@ nav{
   gap:10px;
   color:var(--text);
   transition:color .15s;
+  word-break:break-all;
 }
 .contact-list a:hover{color:var(--green);}
-.contact-list .ic{color:var(--green); width:18px;}
+.contact-list .ic{color:var(--green); width:18px; flex-shrink:0;}
 
 .contact-panel{
   background:var(--surface-2);
@@ -705,10 +736,11 @@ nav{
   font-family:var(--font-mono);
   font-size:13px;
   color:var(--text-dim);
+  width:100%;
 }
-.contact-panel .row{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border-soft);}
+.contact-panel .row{display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--border-soft);}
 .contact-panel .row:last-child{border-bottom:none;}
-.contact-panel .row .v{color:var(--green);}
+.contact-panel .row .v{color:var(--green); text-align:right;}
 
 /* ============================================
    FOOTER
@@ -761,7 +793,6 @@ footer{
 
 <main id="top">
 
-  <!-- HERO -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
@@ -789,13 +820,12 @@ footer{
     </div>
   </section>
 
-  <!-- CHI SONO -->
   <section class="section section-border-top" id="chi-sono">
     <div class="wrap">
       <div class="about-grid">
         <div class="about-text reveal">
           <div class="eyebrow">Chi sono</div>
-          <p class="lead-line">Mi chiamo Fabio Evolo, ho 26 anni e progetto siti web da quando ho capito che il codice è il modo più diretto per trasformare un'idea in qualcosa che le persone possono usare.</p>
+          <p class="lead-line">Mi chiamo Fabio Evolo, ho 26 anni e progetto siti web da quando ho capito che il codice è il modo più directo per trasformare un'idea in qualcosa che le persone possono usare.</p>
           <p>Lavoro principalmente su <strong>WordPress</strong>, costruendo temi e funzionalità su misura con <strong>HTML, CSS, JavaScript e PHP</strong>, quando i plugin non bastano e serve scrivere codice pulito per ottenere esattamente il risultato richiesto.</p>
           <p>Collaboro sia con <strong>agenzie</strong> che con <strong>privati e piccole imprese</strong>, occupandomi dell'intero processo: dalla struttura dell'informazione e dal design, fino allo sviluppo, all'integrazione di sistemi di prenotazione o pagamento, e all'ottimizzazione per i motori di ricerca.</p>
           <p>Due progetti raccontano bene il mio modo di lavorare: <strong>VisitaMedical</strong>, una piattaforma di prenotazione visite specialistiche per il territorio calabrese, e <strong>CivicOS</strong>, un sistema per migliorare la raccolta differenziata nei comuni italiani. Li trovi qui sotto, con dettagli reali su stack e funzionalità.</p>
@@ -817,7 +847,6 @@ footer{
     </div>
   </section>
 
-  <!-- COMPETENZE -->
   <section class="section section-border-top" id="competenze">
     <div class="wrap">
       <div class="section-head reveal">
@@ -878,7 +907,6 @@ footer{
     </div>
   </section>
 
-  <!-- PROGETTI -->
   <section class="section section-border-top" id="progetti">
     <div class="wrap">
       <div class="section-head reveal">
@@ -889,7 +917,6 @@ footer{
 
       <div class="projects">
 
-        <!-- PROJECT 1: VisitaMedical -->
         <article class="project-card reveal">
           <div class="project-top">
             <div class="project-top-left">
@@ -937,7 +964,6 @@ footer{
           </div>
         </article>
 
-        <!-- PROJECT 2: CivicOS -->
         <article class="project-card reveal">
           <div class="project-top">
             <div class="project-top-left">
@@ -989,7 +1015,6 @@ footer{
     </div>
   </section>
 
-  <!-- METODO -->
   <section class="section section-border-top" id="metodo">
     <div class="wrap">
       <div class="section-head reveal">
@@ -1016,54 +1041,44 @@ footer{
         <div class="process-step reveal">
           <span class="pnum">04</span>
           <h4>Test &amp; lancio</h4>
-          <p>Verifico velocità, compatibilità, SEO e conformità privacy prima della pubblicazione.</p>
+          <p>Verifica, ottimizzazione delle prestazioni e pubblicazione finale online.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- TRUST / GDPR -->
-  <section class="section section-border-top">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="eyebrow">Sicurezza &amp; conformità</div>
-        <h2>Siti costruiti per durare, non solo per piacere.</h2>
-      </div>
+      
       <div class="trust-strip reveal">
         <div class="trust-item">
-          <h4><span class="ic">▣</span>Conformità GDPR</h4>
-          <p>Cookie policy, banner di consenso e gestione dei dati personali impostati correttamente fin dal primo giorno.</p>
+          <h4><span class="ic">&lt;/&gt;</span> Codice Pulito</h4>
+          <p>Niente temi pesanti o costruttori visivi ridondanti. Solo ciò che serve per la massima velocità.</p>
         </div>
         <div class="trust-item">
-          <h4><span class="ic">▣</span>SEO tecnica</h4>
-          <p>Struttura semantica, velocità di caricamento e best practice richieste da Google integrate nello sviluppo.</p>
+          <h4><span class="ic">🔒</span> GDPR Ready</h4>
+          <p>Siti già predisposti per il blocco preventivo dei cookie e conformi alle normative europee.</p>
         </div>
         <div class="trust-item">
-          <h4><span class="ic">▣</span>Sicurezza</h4>
-          <p>Hardening di WordPress, backup, HTTPS e protezione da accessi non autorizzati su ogni progetto consegnato.</p>
+          <h4><span class="ic">⚡</span> Core Web Vitals</h4>
+          <p>Sviluppo con un occhio costante alle metriche di Google per un posizionamento SEO ottimale.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CONTATTI -->
   <section class="section section-border-top" id="contatti">
     <div class="wrap">
       <div class="contact-box reveal">
         <div>
-          <div class="eyebrow">Lavoriamo insieme</div>
-          <h2>Hai un progetto in mente?</h2>
-          <p>Che tu sia un'agenzia in cerca di uno sviluppatore WordPress affidabile, o un'azienda che vuole il proprio sito o e-commerce da zero: scrivimi e parliamone.</p>
+          <div class="eyebrow">Contatti</div>
+          <h2> Parliamo del tuo progetto.</h2>
+          <p>Hai un'idea da sviluppare, un e-commerce da avviare o cerchi un partner tecnico per la tua agenzia? Scrivimi o chiama direttamente.</p>
           <div class="contact-list">
             <a href="mailto:evolofabio@outlook.it"><span class="ic">✉</span> evolofabio@outlook.it</a>
-            <a href="https://www.linkedin.com/in/fabio-evolo-66063623b" target="_blank" rel="noopener">
-  <span class="ic">in</span> linkedin.com/in/fabio-evolo</a>
+            <a href="https://www.linkedin.com/in/fabio-evolo-66063623b" target="_blank" rel="noopener"><span class="ic">ツ</span> LinkedIn</a>
+          </div>
         </div>
+        
         <div class="contact-panel">
-          <div class="row"><span>tempo_di_risposta</span><span class="v">~24h</span></div>
-          <div class="row"><span>preventivo</span><span class="v">gratuito</span></div>
-          <div class="row"><span>area_operativa</span><span class="v">Italia · Remoto</span></div>
-          <div class="row"><span>stato</span><span class="v">● disponibile</span></div>
+          <div class="row"><span class="k">Disponibilità</span><span class="v">Part-time / Freelance</span></div>
+          <div class="row"><span class="k">Zona operativa</span><span class="v">Remoto (Calabria / IT)</span></div>
+          <div class="row"><span class="k">Risposta media</span><span class="v">&lt; 24 ore</span></div>
         </div>
       </div>
     </div>
@@ -1073,79 +1088,115 @@ footer{
 
 <footer>
   <div class="wrap footer-row">
-    <span class="flogo">fabio_evolo.dev</span>
+    <div class="flogo">FABIO.EVOLO_</div>
+    <div>&copy; 2026 Fabio Evolo. Tutti i diritti riservati. P.IVA 04071170791</div>
     <div class="footer-links">
-      <a href="#chi-sono">Chi sono</a>
-      <a href="#progetti">Progetti</a>
-      <a href="#contatti">Contatti</a>
       <a href="#">Privacy Policy</a>
       <a href="#">Cookie Policy</a>
     </div>
-    <span>© 2026 Fabio Evolo</span>
   </div>
 </footer>
 
 <script>
-// Mobile nav toggle
+// Mobile Navigation Toggle
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
-navToggle.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', isOpen);
-});
-navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  navLinks.classList.remove('open');
-  navToggle.setAttribute('aria-expanded', false);
-}));
 
-// Boot terminal animation
-const bootLines = [
-  { html: '<span class="prompt">$</span> whoami', delay: 0 },
-  { html: '<span class="muted">fabio_evolo — web developer</span>', delay: 350 },
-  { html: '<span class="prompt">$</span> stack --load', delay: 750 },
-  { html: '<span class="ok">✓</span> WordPress  <span class="muted">core + temi custom</span>', delay: 1150 },
-  { html: '<span class="ok">✓</span> HTML / CSS <span class="muted">markup &amp; design system</span>', delay: 1500 },
-  { html: '<span class="ok">✓</span> JavaScript <span class="muted">interazioni dinamiche</span>', delay: 1850 },
-  { html: '<span class="ok">✓</span> PHP        <span class="muted">logiche backend custom</span>', delay: 2200 },
-  { html: '<span class="prompt">$</span> deploy <span class="path">--progetti</span>', delay: 2650 },
-  { html: '<span class="ok">✓</span> visitamedical.it <span class="muted">→ online</span>', delay: 3050 },
-  { html: '<span class="ok">✓</span> civicos.it <span class="muted">→ online</span>', delay: 3350 },
-  { html: '<span class="prompt">$</span> <span class="cursor"></span>', delay: 3700 }
+if(navToggle && navLinks) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+    navToggle.innerHTML = isOpen ? '✕' : '☰';
+  });
+
+  // Chiude il menu mobile quando si clicca su un link
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.innerHTML = '☰';
+    });
+  });
+}
+
+// Terminal Animation Data
+const terminalLines = [
+  { text: 'λ fetch profile_data...', type: 'prompt' },
+  { text: '→ Status: Connected to fabioevolo.it', type: 'muted' },
+  { text: '→ Core Stack loaded successfully.', type: 'ok' },
+  { text: 'λ active_skills --list', type: 'prompt' },
+  { text: '[WordPress, Custom PHP, JS/ES6, CSS/Tailwind]', type: 'muted' },
+  { text: 'λ locate --developer', type: 'prompt' },
+  { text: 'Calabria, Italy (Available for remote work)', type: 'ok' },
+  { text: ' Ready to build.', type: 'cursor' }
 ];
 
-const termEl = document.getElementById('bootTerminal');
-bootLines.forEach(l => {
+const terminalBody = document.getElementById('bootTerminal');
+let lineIdx = 0;
+
+function printTerminalLine() {
+  if (!terminalBody || lineIdx >= terminalLines.length) return;
+  
+  const lineData = terminalLines[lineIdx];
   const div = document.createElement('div');
   div.className = 'line';
-  div.innerHTML = l.html;
-  div.style.animationDelay = l.delay + 'ms';
-  termEl.appendChild(div);
+  
+  if(lineData.type === 'prompt') {
+    div.innerHTML = `<span class="prompt">${lineData.text.split(' ')[0]}</span> ${lineData.text.substring(2)}`;
+  } else if(lineData.type === 'ok') {
+    div.className = 'line ok';
+    div.innerText = lineData.text;
+  } else if(lineData.type === 'muted') {
+    div.className = 'line muted';
+    div.innerText = lineData.text;
+  } else if(lineData.type === 'cursor') {
+    div.innerHTML = `${lineData.text}<span class="cursor"></span>`;
+  }
+  
+  terminalBody.appendChild(div);
+  lineIdx++;
+  setTimeout(printTerminalLine, 400);
+}
+
+// Reveal on Scroll & Progress Bars Animation
+const revealElements = document.querySelectorAll('.reveal');
+const barFills = document.querySelectorAll('.bar-fill');
+
+const observerOptions = {
+  root: null,
+  threshold: 0.1,
+  rootMargin: '0px 0px -40px 0px'
+};
+
+const observer = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      if(entry.target.classList.contains('reveal')) {
+        entry.target.classList.add('in');
+      }
+      // Se l'elemento visibile contiene barre delle competenze, le anima
+      const bars = entry.target.querySelectorAll('.bar-fill');
+      if(bars.length > 0) {
+        bars.forEach(bar => {
+          const lvl = bar.getAttribute('data-level');
+          bar.style.width = lvl + '%';
+        });
+      } else if(entry.target.classList.contains('bar-fill')) {
+        const lvl = entry.target.getAttribute('data-level');
+        entry.target.style.width = lvl + '%';
+      }
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+revealElements.forEach(el => observer.observe(el));
+barFills.forEach(el => observer.observe(el));
+
+// Start terminal simulation when loaded
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(printTerminalLine, 500);
 });
-
-// Skill bars animate on view
-const bars = document.querySelectorAll('.bar-fill');
-const skillObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const fill = entry.target;
-      fill.style.width = fill.dataset.level + '%';
-      skillObserver.unobserve(fill);
-    }
-  });
-}, { threshold: 0.4 });
-bars.forEach(b => skillObserver.observe(b));
-
-// Generic reveal on scroll
-const revealEls = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('in');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-revealEls.forEach(el => revealObserver.observe(el));
 </script>
 
 </body>
